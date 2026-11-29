@@ -2,9 +2,9 @@ all:
   hosts:
 %{ for name, vm in vms ~}
     ${name}:
-      ansible_host: ${vm.network_interface.nat_ip_address}
-      ip: ${vm.network_interface.ip_address}
-      access_ip: ${vm.network_interface.ip_address}
+      ansible_host: ${vm.network_interface[0].nat_ip_address}
+      ip: ${vm.network_interface[0].ip_address}
+      access_ip: ${vm.network_interface[0].ip_address}
       ansible_user: ${ssh_user}
 %{ endfor ~}
   children:
@@ -23,3 +23,4 @@ all:
         kube_control_plane:
         kube_node:
     calico_rr:
+      hosts: {}
