@@ -1,6 +1,6 @@
 variable "yc_token" {
   type        = string
-  description = "OAuth или IAM токен Yandex Cloud"
+  description = "IAM токен Yandex Cloud"
   sensitive   = true
 }
 
@@ -16,6 +16,5 @@ variable "folder_id" {
 
 variable "bucket_name" {
   type        = string
-  description = "Уникальное имя S3 бакета для tfstate"
-  default     = "shishelm-diplom-tfstate-2026"
+  description = "Глобально уникальное имя S3 бакета для tfstate"
 }

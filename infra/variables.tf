@@ -6,12 +6,18 @@ variable "sa_key_file" {
 
 variable "cloud_id" {
   type        = string
-  default     = "b1gj3qbamvs4h8r8keio"
+  description = "ID облака Yandex Cloud"
 }
 
 variable "folder_id" {
   type        = string
-  default     = "b1g9af9fe1gsnt7r0n36"
+  description = "ID каталога Yandex Cloud"
+}
+
+variable "ssh_user" {
+  type        = string
+  description = "Имя пользователя на создаваемых ВМ"
+  default     = "ubuntu"
 }
 
 variable "ssh_public_key_path" {
@@ -19,6 +25,13 @@ variable "ssh_public_key_path" {
   description = "Путь к публичному SSH ключу"
   default     = "~/.ssh/id_ed25519.pub"
 }
+
+variable "ansible_inventory_path" {
+  type        = string
+  description = "Путь для сохранения сгенерированного hosts.yaml для Kubespray"
+  default     = "../../devops-diplom-ansible/inventory/mycluster/hosts.yaml"
+}
+
 
 variable "subnets" {
   type = map(object({

@@ -50,15 +50,17 @@ resource "yandex_compute_instance" "k8s_nodes" {
   metadata = {
     serial-port-enable = 1
     user-data = templatefile("${path.module}/cloud-init.yml", {
-      ssh_key = trimspace(file(pathexpand(var.ssh_public_key_path)))
+      ssh_user = var.ssh_user
+      ssh_key  = trimspace(file(pathexpand(var.ssh_public_key_path)))
     })
   }
 }
 
-# Генерация файла hosts.yaml для Ansible / Kubespray
 resource "local_file" "ansible_inventory" {
   content = templatefile("${path.module}/hosts.tftpl", {
-    vms = yandex_compute_instance.k8s_nodes
+    vms      = yandex_compute_instance.k8s_nodes
+    ssh_user = var.ssh_user
   })
-  filename = "${path.module}/../../devops-diplom-ansible/inventory/mycluster/hosts.yaml"
+  filename = var.ansible_inventory_path
 }
+

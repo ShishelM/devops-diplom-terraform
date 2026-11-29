@@ -1,13 +1,17 @@
-.PHONY: init plan apply destroy
+.PHONY: bootstrap init plan apply destroy
 
-# Подгружаем S3 ключи из локального файла .env.s3 (добавлен в .gitignore)
 ifneq (,$(wildcard ./.env.s3))
     include .env.s3
     export
 endif
 
+bootstrap:
+	cd bootstrap && terraform init && terraform apply -auto-approve
+	yc iam key create --service-account-name diplom-terraform-sa -o authorized_key.json
+
 init:
 	cd infra && terraform init -reconfigure \
+		-backend-config="bucket=$(S3_BUCKET)" \
 		-backend-config="access_key=$(S3_ACCESS_KEY)" \
 		-backend-config="secret_key=$(S3_SECRET_KEY)"
 

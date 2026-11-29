@@ -41,8 +41,11 @@ resource "yandex_storage_bucket" "tfstate_bucket" {
 # 5. Автоматическая генерация .env.s3 для запуска основной инфраструктуры
 resource "local_sensitive_file" "env_s3" {
   content  = <<-EOT
+    S3_BUCKET=${yandex_storage_bucket.tfstate_bucket.bucket}
     S3_ACCESS_KEY=${yandex_iam_service_account_static_access_key.sa_static_key.access_key}
     S3_SECRET_KEY=${yandex_iam_service_account_static_access_key.sa_static_key.secret_key}
+    TF_VAR_cloud_id=${var.cloud_id}
+    TF_VAR_folder_id=${var.folder_id}
   EOT
   filename = "${path.module}/../.env.s3"
 }
