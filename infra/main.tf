@@ -57,7 +57,7 @@ resource "yandex_compute_instance" "k8s_nodes" {
 }
 
 resource "local_file" "ansible_inventory" {
-  content = templatefile("${path.module}/hosts.tftpl", {
+  content = templatefile("${path.module}/inventory.tpl", {
     vms      = yandex_compute_instance.k8s_nodes
     ssh_user = var.ssh_user
   })
