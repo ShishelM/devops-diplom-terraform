@@ -1,7 +1,7 @@
 terraform {
   backend "s3" {
     endpoints = {
-      s3 = "https://yandexcloud.net"
+      s3 = "https://storage.yandexcloud.net"
     }
     region = "ru-central1"
     key    = "infra/terraform.tfstate"
