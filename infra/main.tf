@@ -44,7 +44,7 @@ resource "yandex_compute_instance" "k8s_nodes" {
   }
 
   scheduling_policy {
-    preemptible = true
+    preemptible = false
   }
 
   metadata = {
