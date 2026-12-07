@@ -38,7 +38,7 @@
 
 ## 4. Пошаговая инструкция по развертыванию
 
-1. **Инициализация (`bootstrap`)**: экспортируйте переменные окружения и выполните `make bootstrap`:
+1. **Инициализация (`bootstrap`)**: экспорт переменных окружения и выполнение:
    ```bash
    export TF_VAR_yc_token=$(yc iam create-token)
    export TF_VAR_cloud_id=$(yc config get cloud-id)
@@ -47,7 +47,7 @@
    make bootstrap
    ```
 2. **Развертывание (`infra`)**:  `make apply`.
-3. **Удаление**: `make destroy`.
+3. **Удаление (`infra`)**: `make destroy`.
 
 ---
 
