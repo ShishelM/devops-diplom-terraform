@@ -46,8 +46,8 @@
    export TF_VAR_bucket_name="<имя-s3-бакета>"
    make bootstrap
    ```
-2. **Развертывание (`infra`)**: выполните последовательно `make init`, `make plan` и `make apply`.
-3. **Удаление**: для очистки ресурсов выполните `make destroy`.
+2. **Развертывание (`infra`)**:  `make apply`.
+3. **Удаление**: `make destroy`.
 
 ---
 
