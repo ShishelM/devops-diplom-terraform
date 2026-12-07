@@ -43,7 +43,7 @@
    export TF_VAR_yc_token=$(yc iam create-token)
    export TF_VAR_cloud_id=$(yc config get cloud-id)
    export TF_VAR_folder_id=$(yc config get folder-id)
-   export TF_VAR_bucket_name="<имя-вашего-s3-бакета>"
+   export TF_VAR_bucket_name="<имя-s3-бакета>"
    make bootstrap
    ```
 2. **Развертывание (`infra`)**: выполните последовательно `make init`, `make plan` и `make apply`.
