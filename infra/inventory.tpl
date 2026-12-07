@@ -2,10 +2,11 @@ all:
   hosts:
 %{ for name, vm in vms ~}
     ${name}:
-      ansible_host: ${vm.network_interface[0].nat_ip_address}
+      ansible_host: ${vm.network_interface[0].ip_address}
       ip: ${vm.network_interface[0].ip_address}
       access_ip: ${vm.network_interface[0].ip_address}
       ansible_user: ${ssh_user}
+      ansible_ssh_common_args: '-o ProxyJump=${ssh_user}@${bastion_ip} -o StrictHostKeyChecking=no'
 %{ endfor ~}
   children:
     kube_control_plane:

@@ -32,6 +32,11 @@ variable "ansible_inventory_path" {
   default     = "../../devops-diplom-ansible/inventory/mycluster/hosts.yaml"
 }
 
+variable "preemptible" {
+  type        = bool
+  description = "Использовать ли прерываемые ВМ"
+  default     = false
+}
 
 variable "subnets" {
   type = map(object({
